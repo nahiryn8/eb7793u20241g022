@@ -1,8 +1,8 @@
 package com.coldchain.storage.platform.u20241g022.shared.interfaces.rest;
 
-import com.iucn.biodiversity.platform.u201621873.shared.application.result.ApplicationError;
-import com.iucn.biodiversity.platform.u201621873.shared.domain.exceptions.DomainException;
-import com.iucn.biodiversity.platform.u201621873.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.ApplicationError;
+import com.coldchain.storage.platform.u20241g022.shared.domain.exceptions.DomainException;
+import com.coldchain.storage.platform.u20241g022.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -25,7 +25,7 @@ import java.util.ResourceBundle;
  * <p>Provides centralized exception handling, ensuring that every failure is translated into a
  * consistent and localized RFC 9457 ProblemDetail response according to the Accept-Language header.</p>
  *
- * @author u201621873
+ * @author u20241g022
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -6,7 +6,7 @@ package com.coldchain.storage.platform.u20241g022.shared.domain.exceptions;
  * <p>Carries a machine-readable error code that is translated locally into a localized
  * RFC 9457 ProblemDetail response by the interfaces layer.</p>
  *
- * @author u201621873
+ * @author u20241g022
  */
 public abstract class DomainException extends RuntimeException {
 

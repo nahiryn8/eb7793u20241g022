@@ -1,16 +1,16 @@
 package com.coldchain.storage.platform.u20241g022.Rooms.application.internal.commandservices;
 
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.application.commands.SeedRoomsCommand;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.application.commands.UpdateLastObservationCommand;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.application.commands.UpdateColdRoomCommand;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.application.commandservices.ColdRoomCommandService;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.domain.exceptions.ColdRoomNotFoundException;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.domain.model.aggregates.ColdRoom;
-import com.coldchain.storage.platform.u20241g022.Rooms.conservation.domain.repositories.ColdRoomRepository;
-import com.coldchain.storage.platform.u20241g022.Rooms.shared.application.result.ApplicationError;
-import com.coldchain.storage.platform.u20241g022.Rooms.shared.application.result.Result;
-import com.coldchain.storage.platform.u20241g022.Rooms.shared.domain.exceptions.DomainException;
-import com.coldchain.storage.platform.u20241g022.Rooms.shared.domain.model.valueobjects.Metrics;
+import com.coldchain.storage.platform.u20241g022.Rooms.application.commands.SeedRoomsCommand;
+import com.coldchain.storage.platform.u20241g022.Rooms.application.commands.UpdateLastRoomCommand;
+import com.coldchain.storage.platform.u20241g022.Rooms.application.commands.UpdateColdRoomCommand;
+import com.coldchain.storage.platform.u20241g022.Rooms.application.commandservices.ColdRoomCommandService;
+import com.coldchain.storage.platform.u20241g022.Rooms.domain.exceptions.ColdRoomNotFoundException;
+import com.coldchain.storage.platform.u20241g022.Rooms.domain.model.aggregates.ColdRoom;
+import com.coldchain.storage.platform.u20241g022.Rooms.domain.repositories.ColdRoomRepository;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.ApplicationError;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.Result;
+import com.coldchain.storage.platform.u20241g022.shared.domain.exceptions.DomainException;
+import com.coldchain.storage.platform.u20241g022.shared.domain.model.valueobjects.Metrics;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -40,9 +40,9 @@ public class ColdRoomCommandService implements ColdRoomCommandService {
         try {
             var ColdRoom = ColdRoomRepository.findById(command.ColdRoomId())
                     .orElseThrow(() -> new ColdRoomNotFoundException(command.ColdRoomId()));
-            var ecologicalMetrics = new Metrics(command.speciesRichnessIndex(), command.habitatDegradationRate());
+            var bookingMetrics = new Metrics(command.speciesRichnessIndex(), command.roomDegradationRate());
             var updatedColdRoom =
-                    ColdRoom.updateEcologicalParameters(command.protectedactiveBookingId(), ecologicalMetrics);
+                    ColdRoom.updatebookingParameters(command.protectedactiveBookingId(), bookingMetrics);
             return Result.success(ColdRoomRepository.save(updatedColdRoom));
         } catch (DomainException ex) {
             return Result.failure(new ApplicationError(ex.getErrorCode(), ex.getMessage()));
@@ -76,7 +76,7 @@ public class ColdRoomCommandService implements ColdRoomCommandService {
                         definition.id(),
                         definition.roomCode(),
                         definition.locationcode(),
-                        new Metrics(definition.speciesRichnessIndex(), definition.habitatDegradationRate()),
+                        new Metrics(definition.speciesRichnessIndex(), definition.roomDegradationRate()),
                         null,
                         null);
                 ColdRoomRepository.insertSeed(ColdRoom);

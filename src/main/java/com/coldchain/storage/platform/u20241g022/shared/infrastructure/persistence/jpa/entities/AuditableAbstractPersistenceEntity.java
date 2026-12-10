@@ -16,7 +16,7 @@ import java.util.Date;
  * ORM auditing infrastructure. It intentionally lives in the infrastructure layer to keep JPA
  * concerns out of the domain model.</p>
  *
- * @author u201621873
+ * @author u20241g022
  */
 @Getter
 @MappedSuperclass

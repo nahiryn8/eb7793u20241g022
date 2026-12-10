@@ -1,6 +1,6 @@
 package com.coldchain.storage.platform.u20241g022.shared.infrastructure.events;
 
-import com.iucn.biodiversity.platform.u201621873.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
+import com.coldchain.storage.platform.u20241g022.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
  * Shared infrastructure service responsible for publishing and clearing domain events registered
  * on {@link AbstractDomainAggregateRoot} instances once they have been persisted.
  *
- * @author u201621873
+ * @author u20241g022
  */
 @Component
 public class DomainEventPublisher {

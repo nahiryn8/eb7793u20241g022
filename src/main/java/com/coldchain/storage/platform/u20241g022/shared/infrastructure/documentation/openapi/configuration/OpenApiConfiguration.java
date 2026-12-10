@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * Configures the OpenAPI specification exposed by the platform.
  *
- * @author u201621873
+ * @author u20241g022
  */
 @Configuration
 public class OpenApiConfiguration {
@@ -35,7 +35,7 @@ public class OpenApiConfiguration {
      * @return configured OpenAPI descriptor
      */
     @Bean
-    public OpenAPI biodiversityPlatformOpenApi() {
+    public OpenAPI roomsPlatformOpenApi() {
         var openApi = new OpenAPI();
         openApi
                 .info(new Info()

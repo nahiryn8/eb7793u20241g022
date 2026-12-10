@@ -12,7 +12,7 @@ import java.util.Collection;
  * left to the infrastructure layer.</p>
  *
  * @param <T> the concrete aggregate root type
- * @author u201621873
+ * @author u20241g022
  */
 public abstract class AbstractDomainAggregateRoot<T extends AbstractDomainAggregateRoot<T>>
         extends AbstractAggregateRoot<T> {

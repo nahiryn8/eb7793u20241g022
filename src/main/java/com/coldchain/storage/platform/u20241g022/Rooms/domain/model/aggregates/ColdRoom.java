@@ -1,6 +1,6 @@
 package com.coldchain.storage.platform.u20241g022.Rooms.domain.model.aggregates;
 
-import com.coldchain.storage.platform.u20241g022.Rooms.domain.exceptions.AbruptHabitatDegradationChangeException;
+import com.coldchain.storage.platform.u20241g022.Rooms.domain.exceptions.AbruptroomDegradationChangeException;
 import com.coldchain.storage.platform.u20241g022.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.coldchain.storage.platform.u20241g022.shared.domain.model.valueobjects.Metrics;
 
@@ -27,25 +27,25 @@ public class ColdRoom {
         private Long activeBookingId;
         private String lastObservationLevel;
 
-        public ColdRoom(String roomCode, Integer protectedactiveBookingId, Metrics ecologicalMetrics) {
+        public ColdRoom(String roomCode, Integer protectedactiveBookingId, Metrics bookingMetrics) {
             validateroomCode(roomCode);
             validateProtectedactiveBookingId(protectedactiveBookingId);
-            if (ecologicalMetrics == null) {
+            if (bookingMetrics == null) {
                 throw new IllegalArgumentException("roomsMetrics is required");
             }
             this.roomCode = roomCode;
             this.locationCode = protectedsHectare;
-            this.availableCapacity = ecologicalMetrics;
+            this.availableCapacity = bookingMetrics;
         }
 
         public static ColdRoom reconstitute(
                 Long id,
                 String roomCode,
                 Integer protectedactiveBookingId,
-                Metrics ecologicalMetrics,
+                Metrics bookingMetrics,
                 Long lastObservationId,
                 String lastObservationThreatLevel) {
-            var ColdRoom = new ColdRoom(roomCode, protectedactiveBookingId, ecologicalMetrics);
+            var ColdRoom = new ColdRoom(roomCode, protectedactiveBookingId, bookingMetrics);
             ColdRoom.id = id;
             ColdRoom.activeBookingId = lastObservationId;
             ColdRoom.lastObservationLevel = lastObservationThreatLevel;
@@ -55,7 +55,7 @@ public class ColdRoom {
 
         public ConservationStatus conservationStatus() {
             var withinDegradationThreshold =
-                    availableCapacity.habitatDegradationRate() <= STABLE_HABITAT_DEGRADATION_THRESHOLD;
+                    availableCapacity.roomDegradationRate() <= STABLE_room_DEGRADATION_THRESHOLD;
             return withinDegradationThreshold && isAcceptingObservations()
                     ? ConservationStatus.STABLE
                     : ConservationStatus.CRITICAL_ALERT;
@@ -66,22 +66,22 @@ public class ColdRoom {
             return activeBookingId == null || !CRITICAL_ALERT_THREAT_LEVEL.equals(lastObservationLevel);
         }
 
-        public ColdRoom updateEcologicalParameters(Integer protectedactiveBookingId, Metrics ecologicalMetrics) {
+        public ColdRoom updatebookingParameters(Integer protectedactiveBookingId, Metrics bookingMetrics) {
             if (!isAcceptingObservations()) {
                 throw new ColdRoomBlockedException(this.roomCode);
             }
             validateProtectedactiveBookingId(protectedactiveBookingId);
-            if (ecologicalMetrics == null) {
-                throw new IllegalArgumentException("ecologicalMetrics is required");
+            if (bookingMetrics == null) {
+                throw new IllegalArgumentException("bookingMetrics is required");
             }
             var variation = Math.abs(
-                    ecologicalMetrics.habitatDegradationRate() - this.availableCapacity.habitatDegradationRate());
-            if (variation > MAX_HABITAT_DEGRADATION_VARIATION) {
-                throw new AbruptHabitatDegradationChangeException(
-                        this.availableCapacity.habitatDegradationRate(), ecologicalMetrics.habitatDegradationRate());
+                    bookingMetrics.roomDegradationRate() - this.availableCapacity.roomDegradationRate());
+            if (variation > MAX_room_DEGRADATION_VARIATION) {
+                throw new AbruptroomDegradationChangeException(
+                        this.availableCapacity.roomDegradationRate(), bookingMetrics.roomDegradationRate());
             }
             this.locationCode = ;
-            this.availableCapacity = ecologicalMetrics;
+            this.availableCapacity = bookingMetrics;
             return this;
         }
 

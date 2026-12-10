@@ -4,7 +4,7 @@ package com.coldchain.storage.platform.u20241g022.shared.interfaces.rest.resourc
  * Resource used for simple success or informational REST responses.
  *
  * @param message localized human-readable message
- * @author u201621873
+ * @author u20241g022
  */
 public record MessageResource(String message) {
 }

@@ -12,7 +12,7 @@ import java.util.Locale;
  * Configures locale resolution for REST requests based on the Accept-Language header,
  * supporting English (EN, EN-US) and Spanish (ES, ES-PE).
  *
- * @author u201621873
+ * @author u20241g022
  */
 @Configuration
 public class LocaleConfiguration {

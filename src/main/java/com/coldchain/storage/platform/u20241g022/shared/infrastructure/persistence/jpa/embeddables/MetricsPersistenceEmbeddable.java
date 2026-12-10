@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 /**
  * JPA embeddable representation of the shared {@code Metrics} value object.
  *
- * @author u201621873
+ * @author u20241g022
  */
 @Embeddable
 @Getter
@@ -18,11 +18,11 @@ public class MetricsPersistenceEmbeddable {
     @Column(name = "species_richness_index", nullable = false)
     private Double speciesRichnessIndex;
 
-    @Column(name = "habitat_degradation_rate", nullable = false)
-    private Double habitatDegradationRate;
+    @Column(name = "room_degradation_rate", nullable = false)
+    private Double roomDegradationRate;
 
-    public MetricsPersistenceEmbeddable(Double speciesRichnessIndex, Double habitatDegradationRate) {
+    public MetricsPersistenceEmbeddable(Double speciesRichnessIndex, Double roomDegradationRate) {
         this.speciesRichnessIndex = speciesRichnessIndex;
-        this.habitatDegradationRate = habitatDegradationRate;
+        this.roomDegradationRate = roomDegradationRate;
     }
 }

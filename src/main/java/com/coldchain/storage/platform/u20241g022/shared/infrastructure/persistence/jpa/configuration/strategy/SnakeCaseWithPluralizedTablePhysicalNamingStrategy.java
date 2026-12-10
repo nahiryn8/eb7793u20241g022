@@ -9,7 +9,7 @@ import org.hibernate.engine.jdbc.env.spi.JdbcEnvironment;
  * PhysicalNamingStrategy that converts database object names to snake case and table names to
  * pluralized snake case, following the relational naming conventions of the platform.
  *
- * @author u201621873
+ * @author u20241g022
  */
 public class SnakeCaseWithPluralizedTablePhysicalNamingStrategy implements PhysicalNamingStrategy {
 

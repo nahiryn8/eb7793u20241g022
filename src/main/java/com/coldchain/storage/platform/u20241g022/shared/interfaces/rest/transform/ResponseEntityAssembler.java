@@ -1,7 +1,7 @@
 package com.coldchain.storage.platform.u20241g022.shared.interfaces.rest.transform;
 
-import com.iucn.biodiversity.platform.u201621873.shared.application.result.ApplicationError;
-import com.iucn.biodiversity.platform.u201621873.shared.application.result.Result;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.ApplicationError;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.Result;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 
@@ -10,7 +10,7 @@ import java.util.function.Function;
 /**
  * Assembler that translates application Result values into HTTP responses.
  *
- * @author u201621873
+ * @author u20241g022
  */
 public final class ResponseEntityAssembler {
 

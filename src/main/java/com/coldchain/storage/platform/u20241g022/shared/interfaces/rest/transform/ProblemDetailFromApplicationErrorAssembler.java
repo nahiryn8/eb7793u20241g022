@@ -1,6 +1,6 @@
 package com.coldchain.storage.platform.u20241g022.shared.interfaces.rest.transform;
 
-import com.iucn.biodiversity.platform.u201621873.shared.application.result.ApplicationError;
+import com.coldchain.storage.platform.u20241g022.shared.application.result.ApplicationError;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -17,7 +17,7 @@ import java.util.ResourceBundle;
  * Assembler for transforming {@link ApplicationError} instances into localized RFC 9457
  * {@link ProblemDetail} responses.
  *
- * @author u201621873
+ * @author u20241g022
  */
 public final class ProblemDetailFromApplicationErrorAssembler {
 
@@ -63,17 +63,17 @@ public final class ProblemDetailFromApplicationErrorAssembler {
     /**
      * Determines the appropriate HTTP status code for a given error code.
      *
-     * @param errorCode the error code string (e.g., "SANCTUARY_PROFILE_NOT_FOUND")
+     * @param errorCode the error code string (e.g., "room_PROFILE_NOT_FOUND")
      * @return the corresponding HttpStatus
      */
     public static HttpStatusCode toStatusFromErrorCode(String errorCode) {
         return switch (errorCode) {
-            case "VALIDATION_ERROR", "SPECIMEN_DNA_TAG_INVALID", "SANCTUARY_CODE_INVALID" -> HttpStatus.BAD_REQUEST;
+            case "VALIDATION_ERROR", "Booking_DNA_TAG_INVALID", "room_CODE_INVALID" -> HttpStatus.BAD_REQUEST;
             case String s when s.endsWith("_NOT_FOUND") -> HttpStatus.NOT_FOUND;
             case String s when s.endsWith("_CONFLICT") -> HttpStatus.CONFLICT;
             case "BUSINESS_RULE_VIOLATION",
-                 "SANCTUARY_PROFILE_BLOCKED",
-                 "ABRUPT_HABITAT_DEGRADATION_CHANGE",
+                 "room_PROFILE_BLOCKED",
+                 "ABRUPT_room_DEGRADATION_CHANGE",
                  "OBSERVATION_DATE_IN_FUTURE" -> HttpStatus.UNPROCESSABLE_ENTITY;
             case "UNEXPECTED_ERROR" -> HttpStatus.INTERNAL_SERVER_ERROR;
             default -> HttpStatus.INTERNAL_SERVER_ERROR;

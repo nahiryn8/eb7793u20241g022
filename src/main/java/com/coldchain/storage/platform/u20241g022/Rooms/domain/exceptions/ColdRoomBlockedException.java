@@ -2,7 +2,7 @@ package com.coldchain.storage.platform.u20241g022.Rooms.domain.exceptions;
 import com.coldchain.storage.platform.u20241g022.shared.domain.exceptions.DomainException;
 
 /**
- * Domain exception raised when a room profile is blocked under the ecological contingency
+ * Domain exception raised when a room profile is blocked under the booking contingency
  * protocol and therefore rejects any write operation.
  *
  * @author u20241g022

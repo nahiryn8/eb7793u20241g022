@@ -9,7 +9,7 @@ import java.util.function.Function;
  *
  * @param <T> The type of the successful result value
  * @param <E> The type of the error/failure information
- * @author u201621873
+ * @author u20241g022
  */
 public sealed interface Result<T, E> {
 

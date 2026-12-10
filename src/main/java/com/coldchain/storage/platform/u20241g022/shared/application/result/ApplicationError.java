@@ -4,10 +4,10 @@ package com.coldchain.storage.platform.u20241g022.shared.application.result;
  * Represents an error that occurred in the application layer.
  * Designed to be easily mapped to HTTP responses and provide structured error information.
  *
- * @param code    A machine-readable error code (e.g., "SANCTUARY_PROFILE_NOT_FOUND")
+ * @param code    A machine-readable error code (e.g., "room_PROFILE_NOT_FOUND")
  * @param message A human-readable error message
  * @param details Optional additional context about the error
- * @author u201621873
+ * @author u20241g022
  */
 public record ApplicationError(
         String code,
