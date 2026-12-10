@@ -8,6 +8,6 @@ import java.time.LocalDateTime;
 public record RecordBoookingCommand(
         Long ColdRoomId,
         String BookingDnaTag,
-        ThreatLevel threatLevel,
+        bookingStatus bookingStatus,
         LocalDateTime observedAt) {
 }
